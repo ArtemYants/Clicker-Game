@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clicker Game: Збереження Прогресу (Web)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎮 Clicker Game 🎮</h1>
+        <p>Натискай на кнопку, щоб заробляти бали. Прогрес зберігається в браузері!</p>
+        
+        <div id="counter">0</div>
+        
+        <button id="clickButton">КЛІКНИ МЕНЕ!</button>
+    </div>
+
+    <script>
+        // 1. Оголошення змінних
+        let score = 0; 
+        const counterElement = document.getElementById('counter');
+        const clickButton = document.getElementById('clickButton');
+        const localStorageKey = 'clickerGameScore'; 
+
+        /** Завантаження прогресу з localStorage */
+        function loadScore() {
+            const savedScore = localStorage.getItem(localStorageKey); 
+            if (savedScore) {
+                score = parseInt(savedScore); 
+            } else {
+                score = 0; 
+            }
+            updateDisplay(); 
+        }
+
+        /** Збереження прогресу в localStorage */
+        function saveScore() {
+            // localStorage зберігає лише рядки, тому перетворюємо число на рядок
+            localStorage.setItem(localStorageKey, score.toString()); 
+            console.log("Прогрес збережено:", score);
+        }
+
+        /** Відображення прогресу на екрані */
+        function updateDisplay() {
+            counterElement.textContent = score;
+        }
+
+        /** Обробник натискання кнопки */
+        function handleClick() {
+            score += 1; 
+            updateDisplay(); 
+            saveScore(); 
+        }
+
+        // Прив'язка функції до події натискання
+        clickButton.addEventListener('click', handleClick);
+
+        // Запуск завантаження рахунку при завантаженні сторінки
+        window.onload = loadScore;
+
+    </script>
+</body>
+</html>
